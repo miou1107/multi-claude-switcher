@@ -176,7 +176,7 @@ jobs:
             exit 0
           fi
           git config user.name  "Vin"
-          git config user.email "first@example.com"
+          git config user.email "108859612+miou1107@users.noreply.github.com"
           git add Casks/multi-claude-switcher.rb
           git commit -m "Bump multi-claude-switcher cask to v$VERSION"
           git push
