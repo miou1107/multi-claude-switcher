@@ -127,6 +127,34 @@ func TestMaskerRewritesTheHomePrefixWithMixedSeparators(t *testing.T) {
 	}
 }
 
+// TestMaskerHandlesWindowsHomeWithSpacedBoundedUserName closes a Task 3
+// ledger gap: no test paired a Windows home directory with a bounded (Task 9)
+// user-name replacement, which is the combination a real Windows machine
+// produces whenever the account's display name contains a space —
+// "C:\Users\Sample Smith" is what Windows actually creates, not "C:\Users\Sample".
+// The home rule and the bounded-word rule both have to fire correctly in the
+// same string: the home prefix consumes "C:\Users\Sample Smith" as one unit
+// (RegisterHome matches literally, space included), and the bounded rule
+// still has to find "Sample Smith" as a whole word elsewhere in the same log
+// line, with either path separator, without either rule corrupting the
+// other's output.
+func TestMaskerHandlesWindowsHomeWithSpacedBoundedUserName(t *testing.T) {
+	m := NewMasker()
+	m.RegisterHome(`C:\Users\Sample Smith`, "%USERPROFILE%")
+	m.RegisterBoundedWord("Sample Smith", "user")
+
+	cases := []struct{ in, want string }{
+		{`C:\Users\Sample Smith\AppData\Roaming\Claude`, `%USERPROFILE%\AppData\Roaming\Claude`},
+		{`C:\Users\Sample Smith/AppData/Roaming/Claude`, `%USERPROFILE%/AppData/Roaming/Claude`},
+		{`seen under D:\WorkData\Sample Smith\logs`, `seen under D:\WorkData\user\logs`},
+	}
+	for _, c := range cases {
+		if got := m.Apply(c.in); got != c.want {
+			t.Errorf("Apply(%q) = %q, want %q", c.in, got, c.want)
+		}
+	}
+}
+
 // TestMaskerBoundedWordDoesNotCorruptGeneratedPseudonyms is the hazard the
 // Task 2 reviewer raised: Apply accumulates into one string, so a bounded-word
 // rule running after pseudonyms have been inserted can match inside the
