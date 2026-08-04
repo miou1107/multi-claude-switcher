@@ -247,3 +247,14 @@ func TestBuildReportsNoActiveRecordAsNone(t *testing.T) {
 		t.Errorf("an empty active record must read as none:\n%s", got)
 	}
 }
+
+// TestNewMaskerForMasksTheUsersOwnComment covers the case the exported
+// constructor exists for: a user pastes the error they saw, and that error
+// names their account.
+func TestNewMaskerForMasksTheUsersOwnComment(t *testing.T) {
+	m := NewMaskerFor(fullInput(t))
+	got := m.Apply("it broke for sample@example.com in /Users/sampleuser/Library")
+	if strings.Contains(got, "example") || strings.Contains(got, "sampleuser") {
+		t.Errorf("the comment kept an identifier: %q", got)
+	}
+}
