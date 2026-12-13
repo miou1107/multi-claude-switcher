@@ -10,6 +10,8 @@
   its way to about 11 GB before the first one was deleted. A week is still
   enough to fetch one back: a switch that lost conversations is noticed within
   minutes, and a snapshot older than that would undo everything said since.
+  Snapshots already waiting in `backups/.trash` for more than 7 days are
+  deleted at the first switch after updating.
 
 ## [0.14.6] - 2026-11-13
 
