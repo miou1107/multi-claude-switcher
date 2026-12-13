@@ -312,7 +312,7 @@ func TestTidyMatchesNestedPaths(t *testing.T) {
 }
 
 // The name a run writes into must be invisible to the backup pruner, or the
-// tidied files would be staged for deletion 30 days later.
+// tidied files would be staged for deletion a week later.
 func TestTidiedFolderIsNotASnapshotName(t *testing.T) {
 	name := tidiedDirName(tNow)
 	if name != "tidied-20260805" {

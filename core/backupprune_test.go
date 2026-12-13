@@ -255,8 +255,8 @@ func TestPruneDeletesOnlyWhatHasWaitedLongEnough(t *testing.T) {
 	root := "/root"
 	trash := filepath.Join(root, ".trash")
 	now := time.Date(2026, 8, 5, 0, 0, 0, 0, time.UTC)
-	old := stagedName(now.Add(-31*24*time.Hour), "Claude_20260601_120000")
-	fresh := stagedName(now.Add(-29*24*time.Hour), "Claude_20260602_120000")
+	old := stagedName(now.Add(-8*24*time.Hour), "Claude_20260601_120000")
+	fresh := stagedName(now.Add(-6*24*time.Hour), "Claude_20260602_120000")
 	exactly := stagedName(now.Add(-trashRetention), "Claude_20260603_120000")
 	f := &fakeFS{
 		dirs: map[string][]string{
@@ -270,13 +270,13 @@ func TestPruneDeletesOnlyWhatHasWaitedLongEnough(t *testing.T) {
 	_, deleted := bm.pruneWith(f.ops())
 
 	if deleted != 2 {
-		t.Fatalf("deleted=%d, want 2 (older than 30 days, and exactly 30 days)", deleted)
+		t.Fatalf("deleted=%d, want 2 (older than 7 days, and exactly 7 days)", deleted)
 	}
 	sort.Strings(f.removed)
 	want := []string{filepath.Join(trash, old), filepath.Join(trash, exactly)}
 	sort.Strings(want)
 	if !reflect.DeepEqual(f.removed, want) {
-		t.Errorf("removed %v, want %v: the 29-day-old one must survive", f.removed, want)
+		t.Errorf("removed %v, want %v: the 6-day-old one must survive", f.removed, want)
 	}
 }
 
