@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## [Unreleased]
+
+### Changed
+- **Old backups are deleted after 7 days instead of 30.** Snapshots beyond the
+  newest five for an account still go to `backups/.trash` first; they now leave
+  it a week later. On a machine that switches accounts several times a day the
+  trash grew by a few hundred megabytes a day and held 5 GB after two weeks, on
+  its way to about 11 GB before the first one was deleted. A week is still
+  enough to fetch one back: a switch that lost conversations is noticed within
+  minutes, and a snapshot older than that would undo everything said since.
+  Snapshots already waiting in `backups/.trash` for more than 7 days are
+  deleted at the first switch after updating.
+
 ## [0.14.6] - 2026-11-13
 
 ### Fixed

@@ -286,8 +286,8 @@ profile, alongside a dated `tidied-` folder holding conversations an old version
 saved where no account could open them. The five most recent snapshots of each
 account are kept. Nothing in there is deleted except an emptied folder's own
 operating-system leftovers. Older snapshots are moved to
-a `.trash` folder beside them, where they stay for 30 days before being deleted,
-so there is a month to fetch one back. Anything you put in that folder yourself
+a `.trash` folder beside them, where they stay for 7 days before being deleted,
+so there is a week to fetch one back. Anything you put in that folder yourself
 is left alone.
 
 **Where are the logs?**

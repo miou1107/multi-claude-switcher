@@ -32,9 +32,14 @@ const pruneKeep = 5
 const trashDirName = ".trash"
 
 // trashRetention is how long a staged snapshot waits before it is deleted for
-// good. Thirty days: this is the only thing MCS ever deletes permanently, and
-// the point of staging is to give somebody who notices late a way back.
-const trashRetention = 30 * 24 * time.Hour
+// good. Seven days: this is the only thing MCS ever deletes permanently, and
+// the point of staging is to give somebody who notices late a way back. A week
+// is late enough. pruneKeep already says why an older snapshot is no use, since
+// restoring it would discard everything said since, and somebody who switches
+// several times a day stages a few hundred megabytes a day. Under the thirty
+// days this used to be, the trash on such a machine held 5 GB after two weeks
+// and was on its way to about 11 GB before anything left it.
+const trashRetention = 7 * 24 * time.Hour
 
 // pruneOps is the filesystem underneath a prune, replaced wholesale in tests so
 // no test needs a real trash directory or a real clock.
@@ -257,7 +262,7 @@ func keepCount(keep, have int) int {
 // os.Rename does not change a directory's modification time. Reading it from
 // there meant a staged snapshot still carried the mtime it had as a snapshot,
 // so anything older than the retention period was already expired the moment it
-// was staged and was deleted in the same run. The promised month to fetch
+// was staged and was deleted in the same run. The promised retention period to fetch
 // something back did not exist, and the only reason it went unnoticed is that
 // the machine it was written on had no snapshot older than two weeks.
 //

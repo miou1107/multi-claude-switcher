@@ -243,7 +243,7 @@ lesson in the remove-account design's appendix: the result screen was ceremony, 
 confirmation said one thing three times in the implementation's vocabulary.
 
 **Deleting anything.** Files move to the backup folder and stay there. They are not staged
-into `.trash`, so the 30-day deletion never applies to them.
+into `.trash`, so the timed deletion never applies to them.
 
 **Touching `~/.claude/projects/`.** Transcripts are shared and separate.
 

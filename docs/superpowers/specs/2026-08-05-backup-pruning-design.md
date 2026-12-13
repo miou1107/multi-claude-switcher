@@ -34,7 +34,7 @@ snapshots rather than trying to preserve history.
 
 After a backup is successfully created, snapshots beyond the newest 5 for that profile
 are moved into `~/.multi-claude-switcher/backups/.trash/`. Anything already in `.trash/`
-for more than 30 days is deleted permanently.
+for more than 7 days is deleted permanently. (30 days until 2026-12; see the CHANGELOG.)
 
 Nothing about this is visible in the panel.
 
@@ -62,7 +62,7 @@ exist because a user asked for them.
 ## The two stages, and why not the operating system's trash
 
 Stage one moves a snapshot into `backups/.trash/<YYYYMMDD>-<name>/`. Stage two deletes it
-thirty days later. `.trash/` is not a snapshot name `parseBackupName` accepts, so a staged
+seven days later. `.trash/` is not a snapshot name `parseBackupName` accepts, so a staged
 snapshot can never be considered for retention again.
 
 **The staging date is in the name, not read from the filesystem.** The first implementation
@@ -164,7 +164,7 @@ The rule is tested through an injected move function, so no test touches a real 
   `org-cleanup-2026-08-04` as a named case
 - a move failure on one snapshot does not stop the others and does not fail the caller
 - a profile with 5 or fewer snapshots produces no moves
-- `.trash/` entries older than 30 days are deleted; younger ones are not
+- `.trash/` entries older than 7 days are deleted; younger ones are not
 - a snapshot staged in this very run survives it, which is the property the first
   implementation silently did not have
 - a `.trash/` entry whose name this code did not write is never deleted
