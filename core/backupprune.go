@@ -262,7 +262,7 @@ func keepCount(keep, have int) int {
 // os.Rename does not change a directory's modification time. Reading it from
 // there meant a staged snapshot still carried the mtime it had as a snapshot,
 // so anything older than the retention period was already expired the moment it
-// was staged and was deleted in the same run. The promised month to fetch
+// was staged and was deleted in the same run. The promised retention period to fetch
 // something back did not exist, and the only reason it went unnoticed is that
 // the machine it was written on had no snapshot older than two weeks.
 //
