@@ -1,6 +1,6 @@
 # CHANGELOG
 
-## [Unreleased]
+## [0.14.7] - 2026-12-13
 
 ### Changed
 - **Old backups are deleted after 7 days instead of 30.** Snapshots beyond the
